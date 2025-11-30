@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es-BO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda de Ropa</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/uuid@8.3.2/dist/umd/uuidv4.min.js"></script>
+
+    <link rel="stylesheet" href="styles.css">
+    
+    <style>
+        #notification-toast {
+            visibility: hidden; 
+            min-width: 250px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 8px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1000;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            font-family: 'Poppins', sans-serif;
+            transition: visibility 0s, opacity 0.5s linear;
+            opacity: 0;
+        }
+
+        #notification-toast.show {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        #notification-toast.success {
+            background-color: #4CAF50; /* Verde */
+        }
+
+        #notification-toast.error {
+            background-color: #f44336; /* Rojo - CORREGIDO/AÑADIDO */
+        }
+        
+        #notification-toast.info {
+            background-color: #2196F3; /* Azul - Añadido para info */
+        }
+    </style>
+</head>
+<body>
+
+    <button class="menu-toggle" id="menu-toggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="https://i.ibb.co/L5B1wGq/logo.png" alt="Logo Jimelia" class="logo">
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#inicio" class="nav-link active" data-target="inicio">Inicio</a></li>
+            <li><a href="#catalogo" class="nav-link" data-target="catalogo">Catálogo</a></li>
+            <li><a href="#contacto" class="nav-link" data-target="contacto">Contacto</a></li>
+            <li><button class="btn-link" id="open-admin-panel">Gestión de Productos</button></li>
+        </ul>
+    </nav>
+    <div class="overlay" id="overlay"></div>
+
+    <main class="main-content" id="main-content">
+        <section id="inicio" class="content-section active">
+            <div class="container">
+                <h1>Tienda</h1>
+                <p class="subtitle">Moda casual y elegante para tu día a día. ¡Viste tu confianza!</p>
+                
+                <h2 class="section-title mt-4">✨ Lo Más Nuevo</h2>
+                <div id="destacados-container" class="product-grid">
+                    <p class="loading-text">Cargando la colección...</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="catalogo" class="content-section">
+            <div class="container">
+                <h2 class="section-title">Catálogo Completo</h2>
+                <div id="product-list" class="product-grid">
+                    <p class="loading-text">Cargando el catálogo completo...</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="content-section">
+            <div class="container contact-container">
+                <h2 class="section-title text-center">Contáctanos y Visítanos</h2>
+
+                <div class="social-icons-grid">
+                    <a href="https://facebook.com/tutienda" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://tiktok.com/@tutienda" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://instagram.com/tutienda" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+
+                <div class="whatsapp-buttons-grid">
+                    <a href="https://wa.me/59160001000" target="_blank" class="btn-whatsapp btn-proprietaria">
+                        <i class="fab fa-whatsapp"></i> WhatsApp Propietaria
+                    </a>
+                    <a href="https://wa.me/59170002000" target="_blank" class="btn-whatsapp btn-vendedora">
+                        <i class="fab fa-whatsapp"></i> Vendedora / Atención al Cliente
+                    </a>
+                </div>
+
+                <h3 class="text-center mt-5 mb-3">📍 Nuestra Ubicación</h3>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3799.309095655519!2d-63.17950338515152!3d-17.77708577620309!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93fbbd279e88d011%3A0x8670732313620942!2sPlaza%2024%20de%20Septiembre!5e0!3m2!1ses-419!2sbo!4v1678822000000!5m2!1ses-419!2sbo" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <button class="cart-toggle" id="cart-toggle">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="cart-count" class="cart-count">0</span>
+    </button>
+
+    <aside class="cart-panel" id="cart-panel">
+        <div class="cart-header">
+            <h3>🛒 Tu Carrito</h3>
+            <button class="close-btn" id="close-cart-panel">&times;</button>
+        </div>
+        <div class="cart-items-container" id="cart-items">
+            <p class="empty-cart-text">Tu carrito está vacío.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total-info">
+                <span>TOTAL:</span>
+                <span class="total-price"><span id="cart-total">0.00</span> BOB</span>
+            </div>
+            <button class="btn-primary" id="open-checkout" disabled>Finalizar Pedido</button>
+        </div>
+    </aside>
+
+    <div class="modal" id="checkout-modal">
+        <div class="modal-content">
+            <button class="close-btn" id="close-checkout">&times;</button>
+            <h2>Finalizar Pedido</h2>
+
+            <div class="checkout-summary">
+                <p>Total a pagar:</p>
+                <p class="summary-total"><span id="checkout-total">0.00</span> BOB</p>
+            </div>
+            
+            <form id="checkout-form">
+                <h4>1. Tus Datos de Contacto y Envío</h4>
+                <div class="input-group">
+                    <label for="client-name">Nombre Completo</label>
+                    <input type="text" id="client-name" required placeholder="Ej: Juan Pérez">
+                </div>
+                <div class="input-group">
+                    <label for="client-address">Dirección de Entrega</label>
+                    <input type="text" id="client-address" required placeholder="Ej: Av. Principal #123, Zona Centro">
+                </div>
+                <div class="input-group">
+                    <label for="client-phone">Número de WhatsApp (con código de país)</label>
+                    <input type="tel" id="client-phone" required placeholder="Ej: 59170002000">
+                </div>
+                
+                <h4>2. Selecciona Método de Pago</h4>
+                <p class="info-message">Al hacer clic en un botón, se generará el mensaje de pedido en WhatsApp.</p>
+                
+                <div class="payment-options">
+                    <button type="button" class="btn-primary payment-option-btn" id="payment-qr">
+                        <i class="fas fa-qrcode"></i> Pagar con Código QR
+                    </button>
+                    <button type="button" class="btn-primary payment-option-btn" id="payment-delivery">
+                        <i class="fas fa-money-bill-wave"></i> Pagar Contra Entrega
+                    </button>
+                </div>
+                
+                <div id="qr-code-container" class="payment-detail" style="display: none;">
+                    <p class="payment-instruction">Por favor, realiza la transferencia y envía el comprobante por WhatsApp.</p>
+                    <img src="https://i.ibb.co/R3b7SgP/qr-placeholder.png" alt="Código QR de Pago" class="qr-image">
+                </div>
+
+                <div id="on-delivery-container" class="payment-detail" style="display: none;">
+                    <p class="payment-instruction">El pago se realizará en efectivo al momento de la entrega. Por favor, asegúrate de tener el monto exacto si es posible.</p>
+                </div>
+                
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="admin-modal">
+        <div class="modal-content">
+            <button class="close-btn" id="close-admin-modal">&times;</button>
+            <h2>⚙️ Gestión de Productos</h2>
+
+            <div class="admin-panel-content">
+                <div class="admin-info-message">
+                    <p>Usa este panel para añadir, editar o eliminar los productos. ¡Los cambios se guardan en la nube de Supabase!</p>
+                </div>
+
+                <form id="product-form" class="product-form">
+                    <input type="hidden" id="product-id">
+
+                    <div class="input-group">
+                        <label for="product-name">Nombre de la Prenda</label>
+                        <input type="text" id="product-name" required placeholder="Ej: Vestido de Verano">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="product-price">Precio (BOB)</label>
+                        <input type="number" id="product-price" required min="1" step="any" placeholder="Ej: 150.50">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="product-detail">Detalle/Descripción Corta</label>
+                        <input type="text" id="product-detail" required placeholder="Ej: Tela fresca, talla M, color rojo">
+                    </div>
+
+                    <div class="input-group file-upload-group">
+                        <label for="product-image-file">Subir Imagen de la Prenda</label>
+                        <input type="file" id="product-image-file" accept="image/*">
+                        <p class="image-file-info" id="image-file-info">Sube la imagen (JPG/PNG)</p>
+                        <input type="hidden" id="product-image-url-current"> </div>
+                    
+                    <div id="current-image-preview" class="image-preview" style="display: none;">
+                        <p>Vista previa actual:</p>
+                        <img id="image-preview-img" src="" alt="Vista previa de la imagen">
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="submit-product-btn">Añadir Producto</button>
+                    <button type="reset" class="btn-secondary mt-2">Limpiar Formulario</button>
+                </form>
+
+                <h4 class="mt-4">Productos Existentes</h4>
+                <div id="admin-product-list" class="admin-product-list">
+                    <p class="loading-text">Cargando la lista de productos para gestión...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="notification-toast"></div>
+
+    <a href="https://wa.me/59170002000" target="_blank" class="whatsapp-flotante" aria-label="WhatsApp Vendedora">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <script src="script.js"></script>
+</body>
+</html>

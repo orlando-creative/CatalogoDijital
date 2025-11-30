@@ -1,0 +1,644 @@
+/* --- Variables y Estilos Globales (Nueva Paleta Deportiva) --- */
+:root {
+    --bg-main: #F0F4F8; /* Light Gray/Off-White */
+    --bg-secondary: #FFFFFF; /* White */
+    --accent-primary: #00AEEF; /* Sporty Cyan Blue - Principal */
+    --accent-secondary: #0A192F; /* Deep Navy Blue - Acento Secundario/Texto */
+    --text-color: #0A192F;
+    --text-light: #607d8b;
+    --success-color: #28a745;
+    --sidebar-width: 250px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-color);
+    background-color: var(--bg-main);
+    transition: margin-left 0.3s ease;
+}
+
+.container {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h1, h2, h3 {
+    color: var(--text-color);
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+h2.section-title {
+    border-bottom: 3px solid var(--accent-primary);
+    padding-bottom: 5px;
+    margin-bottom: 25px;
+    display: inline-block;
+}
+
+a {
+    text-decoration: none;
+    color: var(--accent-primary);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.mt-4 { margin-top: 40px; }
+.mt-5 { margin-top: 50px; }
+.mb-3 { margin-bottom: 15px; }
+
+/* --- Barra de Navegación Lateral (Sidebar) --- */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: var(--sidebar-width);
+    background-color: var(--accent-secondary);
+    color: var(--bg-secondary);
+    padding-top: 20px;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 997;
+}
+
+.sidebar.open {
+    transform: translateX(0);
+}
+
+.sidebar-header {
+    text-align: center;
+    padding: 0 15px 20px 15px;
+}
+
+.logo {
+    max-width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
+
+.nav-menu {
+    list-style: none;
+    padding: 0;
+}
+
+.nav-menu li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-link, .btn-link {
+    display: block;
+    padding: 15px 20px;
+    color: var(--bg-main);
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.2s;
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+}
+
+.nav-link.active, .nav-link:hover, .btn-link:hover {
+    background-color: var(--accent-primary);
+    color: var(--accent-secondary);
+}
+
+/* --- Contenido Principal (Main) --- */
+.main-content {
+    margin-left: 0;
+    padding-top: 0;
+    transition: margin-left 0.3s ease;
+}
+
+.content-section {
+    display: none;
+    min-height: calc(100vh - 40px);
+    padding-top: 20px;
+}
+
+.content-section.active {
+    display: block;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    margin-bottom: 30px;
+}
+
+/* --- Botones Genéricos --- */
+.btn-primary, .btn-secondary, .btn-whatsapp {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.1s;
+    text-align: center;
+    display: inline-block;
+}
+
+.btn-primary {
+    background-color: var(--accent-primary);
+    color: var(--accent-secondary);
+    box-shadow: 0 4px 6px rgba(0, 174, 239, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: #008cc9;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: var(--accent-secondary);
+    color: var(--bg-main);
+    border: 1px solid var(--accent-primary);
+}
+
+.btn-secondary:hover {
+    background-color: #173255;
+    color: var(--bg-main);
+}
+
+/* --- Grid de Productos --- */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    background-color: var(--bg-secondary);
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 174, 239, 0.15);
+}
+
+.product-image-wrapper {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+}
+
+.product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ajuste obligatorio: cubre el contenedor */
+    transition: transform 0.5s;
+}
+
+.product-card:hover .product-image {
+    transform: scale(1.05);
+}
+
+.product-info {
+    padding: 15px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-name {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--accent-secondary);
+}
+
+.product-detail {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-bottom: 10px;
+}
+
+.product-price {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent-primary);
+    margin-top: auto; /* Empuja el precio y botón al final */
+    margin-bottom: 10px;
+}
+
+.add-to-cart-btn {
+    width: 100%;
+}
+
+/* --- Panel Lateral del Carrito --- */
+.cart-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 350px;
+    background-color: var(--bg-secondary);
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    z-index: 998;
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-panel.open {
+    transform: translateX(0);
+}
+
+.cart-header {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cart-items {
+    flex-grow: 1;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px dashed #eee;
+}
+
+.cart-item-image {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-right: 10px;
+}
+
+.cart-item-info {
+    flex-grow: 1;
+}
+
+.cart-item-name {
+    font-weight: 600;
+    color: var(--accent-secondary);
+}
+
+.cart-item-price {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.remove-item-btn {
+    background: none;
+    border: none;
+    color: #ff4d4d;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.remove-item-btn:hover {
+    color: #cc0000;
+}
+
+.cart-summary {
+    padding: 15px;
+    border-top: 1px solid #eee;
+    text-align: right;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.cart-summary button {
+    margin-top: 10px;
+    width: 100%;
+}
+
+.empty-cart-text {
+    text-align: center;
+    color: var(--text-light);
+    padding: 20px;
+}
+
+/* --- Botón Flotante y Menú Móvil --- */
+.cart-toggle, .menu-toggle {
+    position: fixed;
+    background-color: var(--accent-primary);
+    color: var(--accent-secondary);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    z-index: 998;
+    border: none;
+    cursor: pointer;
+}
+
+.cart-toggle {
+    bottom: 20px;
+    right: 20px;
+}
+
+.cart-count {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: #ff4d4d; /* Rojo de notificación */
+    color: white;
+    font-size: 0.75rem;
+    padding: 2px 7px;
+    border-radius: 50%;
+    line-height: 1;
+    border: 2px solid var(--bg-secondary);
+}
+
+.menu-toggle {
+    top: 15px;
+    left: 15px;
+    background: var(--accent-secondary);
+    color: var(--bg-main);
+}
+
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 996;
+}
+
+/* --- Modales (Checkout y Admin) --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4);
+    padding-top: 50px;
+}
+
+.modal.open {
+    display: block;
+}
+
+.modal-content {
+    background-color: var(--bg-main);
+    margin: 5% auto;
+    padding: 30px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 600px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.close-btn {
+    color: var(--text-light);
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.close-btn:hover, .close-btn:focus {
+    color: var(--accent-primary);
+    text-decoration: none;
+}
+
+/* --- Estilos de Checkout --- */
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.input-group input, .input-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: inherit;
+}
+
+.payment-options {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 20px;
+}
+.payment-options button {
+    flex-grow: 1;
+}
+
+.qr-info {
+    color: #ff4d4d;
+    font-weight: 600;
+}
+
+/* --- NUEVOS ESTILOS PARA SECCIÓN CONTACTO --- */
+.contact-container {
+    text-align: center;
+}
+
+.social-icons-grid {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 40px 0;
+}
+
+.social-icons-grid a {
+    font-size: 3rem; /* Íconos Grandes */
+    color: var(--accent-secondary);
+    transition: color 0.3s, transform 0.3s;
+}
+
+.social-icons-grid a:hover {
+    color: var(--accent-primary);
+    transform: scale(1.1);
+}
+
+.whatsapp-buttons-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 400px;
+    margin: 20px auto;
+}
+
+.btn-whatsapp {
+    padding: 15px 25px;
+    font-size: 1.1rem;
+    background-color: var(--success-color); /* Verde WhatsApp */
+    color: var(--bg-secondary);
+    font-weight: 700;
+    box-shadow: 0 5px 10px rgba(40, 167, 69, 0.4);
+}
+
+.btn-whatsapp:hover {
+    background-color: #218838;
+}
+
+.btn-whatsapp i {
+    margin-right: 10px;
+}
+
+.map-container {
+    margin-top: 30px;
+    border: 5px solid var(--accent-secondary);
+    border-radius: 10px;
+    overflow: hidden;
+    height: 400px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+
+/* --- NUEVOS ESTILOS PARA GESTIÓN DE PRODUCTOS (ADMIN) --- */
+.product-form {
+    padding: 20px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    background-color: #fcfcfc;
+    margin-bottom: 20px;
+}
+
+.admin-info-message {
+    padding: 10px;
+    margin-bottom: 20px;
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.admin-product-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.admin-product-item:last-child {
+    border-bottom: none;
+}
+
+.admin-product-info {
+    display: flex;
+    align-items: center;
+}
+
+.admin-product-info img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 3px;
+    margin-right: 10px;
+}
+
+.admin-product-info .name-and-price {
+    line-height: 1.3;
+}
+
+.admin-product-info .name-and-price .price {
+    color: var(--accent-primary);
+    font-weight: 600;
+}
+
+.admin-actions button {
+    margin-left: 10px;
+    padding: 5px 10px;
+    font-size: 0.9rem;
+}
+
+.image-preview {
+    margin: 15px 0;
+    padding: 10px;
+    border: 1px dashed var(--accent-primary);
+    border-radius: 5px;
+    text-align: center;
+}
+
+.image-preview img {
+    max-height: 150px;
+    width: auto;
+    object-fit: contain;
+    margin: 5px auto;
+}
+
+/* --- Media Queries para Responsive Design --- */
+@media (min-width: 768px) {
+    .sidebar {
+        transform: translateX(0); /* Sidebar siempre visible en escritorio */
+    }
+
+    .main-content {
+        margin-left: var(--sidebar-width);
+    }
+    
+    .menu-toggle {
+        display: none;
+    }
+
+    .social-icons-grid {
+        gap: 80px;
+    }
+}
+
+@media (max-width: 767px) {
+    /* Ajustes para móvil */
+    .cart-panel {
+        width: 100%;
+    }
+    
+    .whatsapp-buttons-grid {
+        flex-direction: column;
+    }
+    
+    .social-icons-grid a {
+        font-size: 2.5rem;
+    }
+}
